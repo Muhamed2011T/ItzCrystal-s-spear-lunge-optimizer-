@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "spearswap",
+  "version": "${version}",
+  "name": "ItzCrystals Spear Optimizer",
+  "description": "Sauberer, tick-genauer Hotbar-Swap auf den Speer (Client-Mod, keine Auto-Angriffe).",
+  "authors": [
+    "ItzCrystal"
+  ],
+  "license": "CC0-1.0",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.spearswap.SpearSwapClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
