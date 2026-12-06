@@ -1,1 +1,34 @@
+name: Mod bauen
 
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository herunterladen
+        uses: actions/checkout@v4
+
+      - name: Java 21 installieren
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Gradle einrichten
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.4.1'
+
+      - name: Minecraft-Mod bauen
+        run: gradle build --no-daemon
+
+      - name: Gebaute Mod hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: itzcrystals-spear-optimizer
+          path: build/libs/*.jar
+          if-no-files-found: error
